@@ -51,6 +51,20 @@ updates:
         patterns:
           - '*'
 
+  # The asset renderer has its own manifest for the same reason, and brings the
+  # native @resvg/resvg-js binaries. svg-asset-set itself is a URL dependency
+  # Dependabot cannot bump; this keeps its transitive tree current.
+  - package-ecosystem: npm
+    directory: /tools/assets
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      assets:
+        patterns:
+          - '*'
+
   # Exists so the digest-pinned base image gets refreshed at all. Node majors are
   # excluded because Dependabot offers whatever tag is newest, while the runtime
   # image has to sit on an ACTIVE LTS line — and roughly half of all Node majors

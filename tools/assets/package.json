@@ -1,0 +1,8 @@
+{
+  "name": "osm-mcp-assets",
+  "private": true,
+  "description": "Renders the docs diagram, social card and icons (npm run assets). Its own manifest, so the root npm ci never fetches it.",
+  "devDependencies": {
+    "svg-asset-set": "https://ni-c.github.io/svg-asset-set/svg-asset-set-0.3.0.tgz"
+  }
+}
