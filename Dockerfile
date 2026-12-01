@@ -18,6 +18,11 @@ RUN npm run build && npm prune --omit=dev --ignore-scripts
 
 # Runtime
 FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+
+# The pinned base ships openssl 3.5.9-r0, which has CVE-2026-124709 (HIGH).
+# Named packages rather than `apk upgrade`, so the rest of the image stays
+# what the digest says; drop this once the base digest carries 3.5.9-r2.
+RUN apk add --no-cache --upgrade libcrypto3 libssl3
 WORKDIR /app
 ENV NODE_ENV=production
 
