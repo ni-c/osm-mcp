@@ -21,7 +21,10 @@ FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6
 
 # The pinned base ships openssl 3.5.9-r0, which has CVE-2026-124709 (HIGH).
 # Named packages rather than `apk upgrade`, so the rest of the image stays
-# what the digest says; drop this once the base digest carries 3.5.9-r2.
+# what the digest says. The marker is read by
+# .github/scripts/check-base-image-workarounds.sh, which fails CI once the
+# base digest carries 3.5.9-r2 itself; marker and RUN line go in that change.
+# base-image-workaround: CVE-2026-124709 libcrypto3>=3.5.9-r2 libssl3>=3.5.9-r2
 RUN apk add --no-cache --upgrade libcrypto3 libssl3
 WORKDIR /app
 ENV NODE_ENV=production

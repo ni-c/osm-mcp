@@ -80,6 +80,10 @@ jobs:
       # same image, that the major tag is still the LTS tag, and that the
       # pinned digest really is an image of that major.
       - run: .github/scripts/check-base-image-pin.sh Dockerfile
+      # Fails once a base-image workaround (an OS package upgraded by name in
+      # the Dockerfile until the base image ships the fix) is no longer needed,
+      # so it leaves in the change that made it obsolete.
+      - run: .github/scripts/check-base-image-workarounds.sh Dockerfile
 
   # `npm audit` checks the tree as it is; this checks the *change* a pull
   # request makes to it — a new dependency with a known advisory, or a licence
