@@ -47,8 +47,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "smoke": "node scripts/smoke.mjs",
-    "assets": "svg-asset-set",
-    "assets:check": "svg-asset-set --check",
+    "assets": "npm ci --prefix tools/assets --no-audit --no-fund && tools/assets/node_modules/.bin/svg-asset-set",
+    "assets:check": "npm ci --prefix tools/assets --no-audit --no-fund && tools/assets/node_modules/.bin/svg-asset-set --check",
     "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
@@ -64,7 +64,6 @@
     "fast-check": "^4.9.0",
     "oxlint": "^1.80.0",
     "prettier": "^3.9.6",
-    "svg-asset-set": "https://github.com/ni-c/svg-asset-set/releases/download/v0.3.0/svg-asset-set-0.3.0.tgz",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
   }
