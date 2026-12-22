@@ -114,10 +114,10 @@ jobs:
         with:
           persist-credentials: false
       # init and analyze must always move together — see the dependabot codeql group.
-      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: javascript-typescript
-      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
   container-scan:
     needs: test
@@ -175,7 +175,7 @@ jobs:
       # codeql job, and it starts working by itself the day the repo goes public.
       # Fork pull requests are excluded for a different reason: their token is
       # read-only whatever this permissions block says.
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         # Every continuation line sits at the same indentation on purpose: a folded
         # scalar keeps the newline of a *more* indented line, and the expression
         # parser then rejects the workflow without naming a line.
